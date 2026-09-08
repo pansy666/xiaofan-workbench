@@ -122,7 +122,16 @@ export function saveData(dataFile, data) {
   const tmp = `${dataFile}.tmp`;
   fs.mkdirSync(path.dirname(dataFile), { recursive: true });
   fs.writeFileSync(tmp, str, 'utf8');
-  fs.renameSync(tmp, dataFile);
+  try {
+    fs.renameSync(tmp, dataFile);
+  } catch (e) {
+    // Windows 下 rename 覆盖已存在文件可能 EPERM（被占用/索引/杀软），回退为直接写入
+    try {
+      fs.writeFileSync(dataFile, str, 'utf8');
+    } finally {
+      try { fs.unlinkSync(tmp); } catch {}
+    }
+  }
   return data;
 }
 

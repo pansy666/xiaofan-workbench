@@ -41,6 +41,25 @@ test('saveData 与 loadData 往返一致，且无 .tmp 残留', () => {
   assert.equal(loaded.ddls.length, 2);
 });
 
+test('saveData 在 rename 失败(EPERM)时回退为直接写入', (t) => {
+  const dir = makeTmp();
+  const dataFile = path.join(dir, 'data.json');
+  saveData(dataFile, DEFAULT_DATA); // 先写入一次，使目标文件已存在
+  const payload = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  payload.meta.theme = 'dark';
+
+  t.mock.method(fs, 'renameSync', () => {
+    const e = new Error('EPERM: operation not permitted');
+    e.code = 'EPERM';
+    throw e;
+  });
+
+  saveData(dataFile, payload);
+  const loaded = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+  assert.equal(loaded.meta.theme, 'dark', 'rename 失败时回退写入应仍成功');
+  assert.ok(!fs.existsSync(`${dataFile}.tmp`), '回退后不应残留 .tmp');
+});
+
 test('saveData 拒绝非对象输入', () => {
   const dir = makeTmp();
   const dataFile = path.join(dir, 'data.json');
