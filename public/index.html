@@ -10,13 +10,23 @@
 </head>
 <body>
   <div id="app">
-    <aside id="sidebar">
-      <div class="brand">小樊的工作台</div>
-      <nav id="nav"></nav>
-      <div class="side-meta" id="sideMeta"></div>
-      <div class="side-bottom" id="sideBottom"></div>
-    </aside>
-    <main id="view"></main>
+    <div id="titlebar">
+      <div class="traffic-lights">
+        <span class="tl tl-close" title="关闭"></span>
+        <span class="tl tl-min" title="最小化"></span>
+        <span class="tl tl-max" title="缩放"></span>
+      </div>
+      <div class="titlebar-title">小樊的工作台</div>
+    </div>
+    <div id="body">
+      <aside id="sidebar">
+        <div class="brand">小樊的工作台</div>
+        <nav id="nav"></nav>
+        <div class="side-meta" id="sideMeta"></div>
+        <div class="side-bottom" id="sideBottom"></div>
+      </aside>
+      <main id="view"></main>
+    </div>
   </div>
   <div id="toast"></div>
   <div id="modal-root"></div>
