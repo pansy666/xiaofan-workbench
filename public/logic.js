@@ -235,3 +235,9 @@ export function subtreeIds(nodes, id) {
 export function appointmentLabel(contact) {
   return contact && contact.appointmentDate ? `约见 ${contact.appointmentDate}` : '';
 }
+
+// 身材：体重目标文案（kg → "XX斤以下"）
+export function weightGoalLabel(goalKg) {
+  const jin = Math.round((goalKg || 0) * 2);
+  return `${jin}斤以下`;
+}

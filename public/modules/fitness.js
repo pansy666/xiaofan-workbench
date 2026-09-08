@@ -1,5 +1,5 @@
 import {
-  get, update, uid, today, addDays, latestWeight, weekDelta, streakDays, trainingDates
+  get, update, uid, today, addDays, latestWeight, weekDelta, streakDays, trainingDates, weightGoalLabel
 } from '../store.js';
 import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, tabs, select as makeSelect } from '../ui.js';
 
@@ -84,7 +84,7 @@ function renderWeight(view, data) {
   view.append(h('div', { class: 'metric-grid' },
     metric('当前体重', latest ? `${latest.weight}kg` : '—', delta != null ? `较上周 ${delta > 0 ? '+' : ''}${delta}kg` : null),
     metric('记录次数', `${records.length}`),
-    metric('目标', '见设置')
+    metric('目标', weightGoalLabel(data.meta.fitnessGoal || 50))
   ));
 
   const chartCard = h('div', { class: 'card' });

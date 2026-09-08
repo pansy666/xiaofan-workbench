@@ -25,7 +25,8 @@ import {
   openFollowups,
   trainingDates,
   subtreeIds,
-  appointmentLabel
+  appointmentLabel,
+  weightGoalLabel
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -281,4 +282,12 @@ test('appointmentLabel 返回约见时间文案', () => {
   assert.equal(appointmentLabel({ appointmentDate: null }), '');
   assert.equal(appointmentLabel({}), '');
   assert.equal(appointmentLabel(null), '');
+});
+
+test('weightGoalLabel 将 kg 转为「XX斤以下」', () => {
+  assert.equal(weightGoalLabel(50), '100斤以下');
+  assert.equal(weightGoalLabel(45), '90斤以下');
+  assert.equal(weightGoalLabel(55.5), '111斤以下');
+  assert.equal(weightGoalLabel(0), '0斤以下');
+  assert.equal(weightGoalLabel(null), '0斤以下');
 });

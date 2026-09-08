@@ -14,7 +14,8 @@ export const DEFAULT_DATA = {
     semesterStart: '2026-09-07',
     totalWeeks: 18,
     theme: 'light',
-    lastModified: ''
+    lastModified: '',
+    fitnessGoal: 50
   },
   courses: [
     {
