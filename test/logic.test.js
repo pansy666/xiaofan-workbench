@@ -26,7 +26,8 @@ import {
   trainingDates,
   subtreeIds,
   appointmentLabel,
-  weightGoalLabel
+  weightGoalLabel,
+  weightOnDate
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -290,4 +291,12 @@ test('weightGoalLabel 将 kg 转为「XX斤以下」', () => {
   assert.equal(weightGoalLabel(55.5), '111斤以下');
   assert.equal(weightGoalLabel(0), '0斤以下');
   assert.equal(weightGoalLabel(null), '0斤以下');
+});
+
+test('weightOnDate 判断某天是否已记录体重', () => {
+  const records = [{ date: '2026-09-07', weight: 65.5 }, { date: '2026-09-08', weight: 65.2 }];
+  assert.equal(weightOnDate(records, '2026-09-07'), true);
+  assert.equal(weightOnDate(records, '2026-09-09'), false);
+  assert.equal(weightOnDate([], '2026-09-09'), false);
+  assert.equal(weightOnDate(null, '2026-09-09'), false);
 });

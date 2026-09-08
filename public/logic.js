@@ -241,3 +241,8 @@ export function weightGoalLabel(goalKg) {
   const jin = Math.round((goalKg || 0) * 2);
   return `${jin}斤以下`;
 }
+
+// 身材：某天是否已有体重记录
+export function weightOnDate(records, dateStr) {
+  return (records || []).some((r) => r.date === dateStr);
+}
