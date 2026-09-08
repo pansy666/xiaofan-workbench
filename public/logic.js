@@ -230,3 +230,8 @@ export function subtreeIds(nodes, id) {
   }
   return [...ids];
 }
+
+// 沟通：联系人约见时间显示文案（无约见返回空字符串）
+export function appointmentLabel(contact) {
+  return contact && contact.appointmentDate ? `约见 ${contact.appointmentDate}` : '';
+}

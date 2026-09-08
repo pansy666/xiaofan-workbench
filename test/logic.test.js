@@ -24,7 +24,8 @@ import {
   minutesOn,
   openFollowups,
   trainingDates,
-  subtreeIds
+  subtreeIds,
+  appointmentLabel
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -273,4 +274,11 @@ test('subtreeIds 收集节点及全部后代', () => {
   assert.deepEqual(subtreeIds(nodes, 'n1').sort(), ['n1', 'n2', 'n3', 'n4']);
   assert.deepEqual(subtreeIds(nodes, 'n3').sort(), ['n3', 'n4']);
   assert.deepEqual(subtreeIds(nodes, 'n5'), ['n5']);
+});
+
+test('appointmentLabel 返回约见时间文案', () => {
+  assert.equal(appointmentLabel({ appointmentDate: '2026-09-12' }), '约见 2026-09-12');
+  assert.equal(appointmentLabel({ appointmentDate: null }), '');
+  assert.equal(appointmentLabel({}), '');
+  assert.equal(appointmentLabel(null), '');
 });

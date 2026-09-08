@@ -1,4 +1,4 @@
-import { get, update, uid, today, openFollowups } from '../store.js';
+import { get, update, uid, today, openFollowups, appointmentLabel } from '../store.js';
 import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, tabs, badge, select as makeSelect } from '../ui.js';
 
 let tab = 'contacts';
@@ -29,13 +29,13 @@ function stars(n) {
 function openContactForm(existing) {
   const nameIn = h('input', { type: 'text', placeholder: '姓名', value: existing ? existing.name : '' });
   const groupIn = h('input', { type: 'text', placeholder: '分组，如：同学/老师/朋友', value: existing ? existing.group || '' : '' });
-  const lastIn = h('input', { type: 'date', value: existing ? existing.lastContact || today() : today() });
+  const apptIn = h('input', { type: 'date', value: existing ? existing.appointmentDate || '' : '' });
   const noteIn = h('textarea', { placeholder: '备注（可选）' }, existing ? existing.note || '' : '');
   openModal({
     title: existing ? '编辑联系人' : '新增联系人',
     body: h('div', null,
       formField('姓名', nameIn), formField('分组', groupIn),
-      formField('上次联系', lastIn), formField('备注', noteIn)
+      formField('约见时间', apptIn), formField('备注', noteIn)
     ),
     confirmText: '保存',
     onConfirm: () => {
@@ -43,9 +43,9 @@ function openContactForm(existing) {
       if (!name) throw new Error('姓名不能为空');
       update((d) => {
         if (existing) {
-          Object.assign(d.social.contacts.find((x) => x.id === existing.id), { name, group: groupIn.value, lastContact: lastIn.value, note: noteIn.value });
+          Object.assign(d.social.contacts.find((x) => x.id === existing.id), { name, group: groupIn.value, appointmentDate: apptIn.value || null, note: noteIn.value });
         } else {
-          d.social.contacts.push({ id: uid('so'), name, group: groupIn.value, lastContact: lastIn.value, note: noteIn.value, followups: [] });
+          d.social.contacts.push({ id: uid('so'), name, group: groupIn.value, appointmentDate: apptIn.value || null, note: noteIn.value, followups: [] });
         }
       });
       rerender();
@@ -93,7 +93,7 @@ function renderContacts(view, data) {
       h('span', { style: 'font-weight:600' }, c.name),
       c.group ? badge(c.group) : null,
       overdueCount > 0 ? badge('有跟进过期', 'badge-danger') : null,
-      h('span', { class: 'small', style: 'margin-left:auto' }, `上次联系 ${c.lastContact || '—'}`)
+      h('span', { class: 'small', style: 'margin-left:auto' }, appointmentLabel(c))
     ));
     const body = h('div', { style: 'margin-top:8px' });
     if (c.note) body.append(h('div', { class: 'small', style: 'margin-bottom:6px' }, `备注：${c.note}`));

@@ -61,7 +61,7 @@ export const DEFAULT_DATA = {
   social: {
     contacts: [
       {
-        id: 'so1', name: '李明', group: '同学', lastContact: '2026-09-05', note: '',
+        id: 'so1', name: '李明', group: '同学', appointmentDate: '2026-09-12', note: '',
         followups: [{ id: 'f1', todo: '发资料', due: '2026-09-10', done: false }]
       }
     ],
