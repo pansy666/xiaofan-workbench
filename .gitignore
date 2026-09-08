@@ -1,0 +1,10 @@
+# 运行时数据与备份（含个人隐私，不纳入版本控制）
+data.json
+*.tmp
+backups/
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# 依赖
+node_modules/

@@ -1,0 +1,11 @@
+{
+  "name": "xiaofan-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "小樊的个人工作台（本地运行，数据存 JSON 文件）",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
