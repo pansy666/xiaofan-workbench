@@ -102,7 +102,7 @@ export function render(view) {
     summary('作业', hwText, '#/schedule'),
     summary('AI 学习', `总进度 ${tp}% · 今日打卡 ${todayCp} 点`, '#/study'),
     summary('英语', `今日听 ${lMin} 分 / 说 ${sMin} 分 · 待复习 ${queueN} 词`, '#/english'),
-    summary('沟通娱乐', `待跟进 ${openN} 人 · 想看清单 ${wantN} 个`, '#/social'),
+    summary('社交放松', `待跟进 ${openN} 人 · 想看清单 ${wantN} 个`, '#/social'),
     summary('身材', latest ? `${latest.weight}kg${delta != null ? `（周 ${delta > 0 ? '+' : ''}${delta}）` : ''} · 连续打卡 ${streak} 天` : '还没记录体重', '#/fitness')
   );
 

@@ -182,7 +182,7 @@ function renderEntertainment(view, data) {
 export function render(view) {
   currentView = view;
   const data = get();
-  view.append(pageHeader('沟通娱乐', '人脉跟进 + 娱乐清单'));
+  view.append(pageHeader('社交放松', '人脉跟进 + 娱乐清单'));
   view.append(tabs([
     { key: 'contacts', label: '人脉', onClick: () => { tab = 'contacts'; rerender(); } },
     { key: 'entertainment', label: '娱乐', onClick: () => { tab = 'entertainment'; rerender(); } }

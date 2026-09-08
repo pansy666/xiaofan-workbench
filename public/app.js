@@ -16,7 +16,7 @@ const NAV = [
   { key: 'schedule', label: '今日课程与作业', tag: '时间轴' },
   { key: 'study', label: 'AI 学习路线', tag: '进度树' },
   { key: 'english', label: '英语积累', tag: '间隔复习' },
-  { key: 'social', label: '沟通娱乐', tag: '跟进' },
+  { key: 'social', label: '社交放松', tag: '跟进' },
   { key: 'fitness', label: '身材管理', tag: '趋势曲线' }
 ];
 
