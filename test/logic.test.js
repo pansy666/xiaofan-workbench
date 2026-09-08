@@ -27,7 +27,9 @@ import {
   subtreeIds,
   appointmentLabel,
   weightGoalLabel,
-  weightOnDate
+  weightOnDate,
+  DDL_TYPES,
+  DDL_TYPE_LABELS
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -299,4 +301,13 @@ test('weightOnDate 判断某天是否已记录体重', () => {
   assert.equal(weightOnDate(records, '2026-09-09'), false);
   assert.equal(weightOnDate([], '2026-09-09'), false);
   assert.equal(weightOnDate(null, '2026-09-09'), false);
+});
+
+test('DDL 类型为作业/考试/人际/流程/其他五项', () => {
+  assert.deepEqual(DDL_TYPES, ['homework', 'exam', 'social', 'process', 'other']);
+  assert.equal(DDL_TYPE_LABELS.homework, '作业');
+  assert.equal(DDL_TYPE_LABELS.exam, '考试');
+  assert.equal(DDL_TYPE_LABELS.social, '人际');
+  assert.equal(DDL_TYPE_LABELS.process, '流程');
+  assert.equal(DDL_TYPE_LABELS.other, '其他');
 });

@@ -246,3 +246,13 @@ export function weightGoalLabel(goalKg) {
 export function weightOnDate(records, dateStr) {
   return (records || []).some((r) => r.date === dateStr);
 }
+
+// DDL 类型（作业/考试/人际/流程/其他）
+export const DDL_TYPES = ['homework', 'exam', 'social', 'process', 'other'];
+export const DDL_TYPE_LABELS = {
+  homework: '作业',
+  exam: '考试',
+  social: '人际',
+  process: '流程',
+  other: '其他'
+};

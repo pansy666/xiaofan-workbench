@@ -34,7 +34,7 @@ export const DEFAULT_DATA = {
   ],
   ddls: [
     {
-      id: 'd1', title: '数据结构课程设计报告', type: 'course', refId: 'c1',
+      id: 'd1', title: '数据结构课程设计报告', type: 'homework', refId: 'c1',
       dueDate: '2026-09-20', priority: 'high', note: '', done: false
     }
   ],

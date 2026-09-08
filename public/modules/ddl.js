@@ -1,14 +1,11 @@
-import { get, update, uid, today, ddlItems } from '../store.js';
+import { get, update, uid, today, ddlItems, DDL_TYPES, DDL_TYPE_LABELS } from '../store.js';
 import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, badge } from '../ui.js';
 
 const TYPES = [
   { value: 'all', label: '全部' },
-  { value: 'course', label: '课程' },
-  { value: 'project', label: '项目' },
-  { value: 'exam', label: '考试' },
-  { value: 'other', label: '其他' }
+  ...DDL_TYPES.map((t) => ({ value: t, label: DDL_TYPE_LABELS[t] }))
 ];
-const TYPE_LABEL = { course: '课程', project: '项目', exam: '考试', other: '其他' };
+const TYPE_LABEL = DDL_TYPE_LABELS;
 const PRIORITY = { high: '高', medium: '中', low: '低' };
 
 let filter = 'all';
