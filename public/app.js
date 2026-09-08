@@ -1,5 +1,5 @@
-import { get, load, today, weekNumber, weekdayOf } from './store.js';
-import { h, clear } from './ui.js';
+import { get, load, today, weekNumber, weekdayOf, saveNow } from './store.js';
+import { h, clear, toast } from './ui.js';
 import * as home from './modules/home.js';
 import * as ddl from './modules/ddl.js';
 import * as schedule from './modules/schedule.js';
@@ -41,7 +41,17 @@ function renderNav() {
 function renderSettingsLink() {
   const sb = document.getElementById('sideBottom');
   clear(sb);
-  sb.append(h('a', { href: '#/settings', id: 'settingsLink' }, '设置'));
+  sb.append(
+    h('button', {
+      class: 'btn btn-primary',
+      style: 'width:100%;margin-bottom:8px',
+      onclick: async () => {
+        const res = await saveNow();
+        if (res.ok) toast('已保存');
+      }
+    }, '保存'),
+    h('a', { href: '#/settings', id: 'settingsLink' }, '设置')
+  );
 }
 
 function updateSideMeta() {

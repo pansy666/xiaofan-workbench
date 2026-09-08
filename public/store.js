@@ -6,6 +6,12 @@ const state = {
   chain: Promise.resolve()
 };
 
+let baseUrl = '';
+
+export function setBaseUrl(url) {
+  baseUrl = url || '';
+}
+
 export function get() {
   return state.data;
 }
@@ -20,6 +26,7 @@ function emit() {
 }
 
 function toast(msg) {
+  if (typeof document === 'undefined') return;
   const el = document.getElementById('toast');
   if (!el) return;
   el.textContent = msg;
@@ -28,10 +35,12 @@ function toast(msg) {
   el._t = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
+// 保存当前数据；返回本次保存的 Promise（resolve=成功，reject=失败）。
+// state.chain 会吞掉错误保持串行可用，错误通过 toast 提示。
 export function persist() {
   const snapshot = JSON.stringify(state.data);
-  state.chain = state.chain.then(async () => {
-    const res = await fetch('/api/data', {
+  const task = state.chain.then(async () => {
+    const res = await fetch(baseUrl + '/api/data', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: snapshot
@@ -40,8 +49,19 @@ export function persist() {
       const e = await res.json().catch(() => ({}));
       throw new Error(e.error || '保存失败');
     }
-  }).catch((err) => toast(`保存失败：${err.message}`));
-  return state.chain;
+  });
+  state.chain = task.catch((err) => toast(`保存失败：${err.message}`));
+  return task;
+}
+
+// 手动保存：返回 { ok, error }
+export async function saveNow() {
+  try {
+    await persist();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
 }
 
 // 原地修改数据后立即通知并保存（串行写盘，避免并发乱序）
@@ -56,7 +76,7 @@ export function uid(prefix = 'id') {
 }
 
 export async function load() {
-  const res = await fetch('/api/data');
+  const res = await fetch(baseUrl + '/api/data');
   if (!res.ok) throw new Error('加载数据失败');
   state.data = await res.json();
   emit();
