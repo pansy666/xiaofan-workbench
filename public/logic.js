@@ -256,3 +256,8 @@ export const DDL_TYPE_LABELS = {
   process: '流程',
   other: '其他'
 };
+
+// 判断表单目标是「编辑已有项」还是「新增」（有 id 才算编辑，避免 { courseId } 之类被误判）
+export function isExistingTarget(target) {
+  return !!(target && target.id);
+}

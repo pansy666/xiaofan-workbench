@@ -29,7 +29,8 @@ import {
   weightGoalLabel,
   weightOnDate,
   DDL_TYPES,
-  DDL_TYPE_LABELS
+  DDL_TYPE_LABELS,
+  isExistingTarget
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -310,4 +311,11 @@ test('DDL 类型为作业/考试/人际/流程/其他五项', () => {
   assert.equal(DDL_TYPE_LABELS.social, '人际');
   assert.equal(DDL_TYPE_LABELS.process, '流程');
   assert.equal(DDL_TYPE_LABELS.other, '其他');
+});
+
+test('isExistingTarget 有 id 才算编辑（预选课程对象不算）', () => {
+  assert.equal(isExistingTarget(null), false);
+  assert.equal(isExistingTarget({ courseId: 'c1' }), false);
+  assert.equal(isExistingTarget({ id: 'h1' }), true);
+  assert.equal(isExistingTarget({ id: 'h1', courseId: 'c1' }), true);
 });

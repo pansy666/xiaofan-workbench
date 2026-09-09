@@ -1,6 +1,6 @@
 import {
   get, update, uid, today, toDate, addDays, weekNumber, weekdayOf,
-  scheduleForDate, homeworkByCourse
+  scheduleForDate, homeworkByCourse, isExistingTarget
 } from '../store.js';
 import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, toast, select as makeSelect } from '../ui.js';
 
@@ -71,7 +71,7 @@ function renderHomework(hw, data) {
 
 function openHomeworkForm(existing) {
   const data = get();
-  const isEdit = !!existing;
+  const isEdit = isExistingTarget(existing);
   const titleIn = h('input', { type: 'text', placeholder: '作业内容', value: existing ? existing.title : '' });
   const detailIn = h('input', { type: 'text', placeholder: '详情（可选）', value: existing ? existing.detail || '' : '' });
   const courseSel = makeSelect(
