@@ -30,7 +30,8 @@ import {
   weightOnDate,
   DDL_TYPES,
   DDL_TYPE_LABELS,
-  isExistingTarget
+  isExistingTarget,
+  isSyncedToDdl
 } from '../public/logic.js';
 
 const SEM = '1970-01-05'; // 1970-01-05 是周一，作为第 1 周起点
@@ -318,4 +319,16 @@ test('isExistingTarget 有 id 才算编辑（预选课程对象不算）', () =>
   assert.equal(isExistingTarget({ courseId: 'c1' }), false);
   assert.equal(isExistingTarget({ id: 'h1' }), true);
   assert.equal(isExistingTarget({ id: 'h1', courseId: 'c1' }), true);
+});
+
+test('isSyncedToDdl 判断来源是否已同步（仅未完成项去重）', () => {
+  const ddls = [
+    { id: 'd1', sourceId: 'h1', done: false },
+    { id: 'd2', sourceId: 'h2', done: true }
+  ];
+  assert.equal(isSyncedToDdl(ddls, 'h1'), true);
+  assert.equal(isSyncedToDdl(ddls, 'h2'), false); // 已完成的 DDL 不阻止再次同步
+  assert.equal(isSyncedToDdl(ddls, 'h3'), false);
+  assert.equal(isSyncedToDdl([], 'h1'), false);
+  assert.equal(isSyncedToDdl(null, 'h1'), false);
 });

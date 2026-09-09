@@ -261,3 +261,8 @@ export const DDL_TYPE_LABELS = {
 export function isExistingTarget(target) {
   return !!(target && target.id);
 }
+
+// 判断某来源（作业/联系人）是否已同步到 DDL 的未完成项（用 sourceId 关联去重）
+export function isSyncedToDdl(ddls, sourceId) {
+  return (ddls || []).some((d) => d.sourceId === sourceId && !d.done);
+}

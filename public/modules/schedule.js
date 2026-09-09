@@ -1,6 +1,6 @@
 import {
   get, update, uid, today, toDate, addDays, weekNumber, weekdayOf,
-  scheduleForDate, homeworkByCourse, isExistingTarget
+  scheduleForDate, homeworkByCourse, isExistingTarget, isSyncedToDdl
 } from '../store.js';
 import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, toast, select as makeSelect } from '../ui.js';
 
@@ -46,11 +46,27 @@ function describeSession(s) {
 
 // ---------- 作业 ----------
 
+function syncHomework(hw) {
+  const data = get();
+  if (!hw.dueDate) { toast('请先设置截止日期'); return; }
+  if (isSyncedToDdl(data.ddls, hw.id)) { toast('这个作业已在 DDL 里'); return; }
+  update((d) => {
+    d.ddls.push({
+      id: uid('d'), title: hw.title, type: 'homework',
+      dueDate: hw.dueDate, refId: hw.courseId || null, sourceId: hw.id,
+      priority: 'medium', note: '', done: false
+    });
+  });
+  toast('已同步到 DDL 提醒');
+  rerender();
+}
+
 function renderHomework(hw, data) {
   const isDone = hw.status === 'done';
   const overdue = !isDone && hw.dueDate && hw.dueDate < today();
   const right = h('div', { style: 'display:flex;align-items:center;gap:8px;' },
     h('span', { class: 'small', style: overdue ? 'color:var(--danger-dark)' : '' }, overdue ? `已过期 ${hw.dueDate}` : `截止 ${hw.dueDate || '—'}`),
+    h('button', { class: 'btn-link', onclick: () => syncHomework(hw) }, '→DDL'),
     h('button', { class: 'btn-link', onclick: () => openHomeworkForm(hw) }, '编辑'),
     h('button', { class: 'btn-link', style: 'color:var(--danger-dark)', onclick: async () => {
       if (await confirmDialog(`删除作业「${hw.title}」？`)) { update((d) => { d.homework = d.homework.filter((x) => x.id !== hw.id); }); rerender(); }

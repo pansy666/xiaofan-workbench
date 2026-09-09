@@ -1,5 +1,5 @@
-import { get, update, uid, today, openFollowups, appointmentLabel } from '../store.js';
-import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, tabs, badge, select as makeSelect } from '../ui.js';
+import { get, update, uid, today, openFollowups, appointmentLabel, isSyncedToDdl } from '../store.js';
+import { h, clear, pageHeader, openModal, confirmDialog, formField, empty, tabs, badge, toast, select as makeSelect } from '../ui.js';
 
 let tab = 'contacts';
 let currentView = null;
@@ -53,6 +53,21 @@ function openContactForm(existing) {
   });
 }
 
+function syncAppointment(contact) {
+  const data = get();
+  if (!contact.appointmentDate) { toast('请先设置约见时间'); return; }
+  if (isSyncedToDdl(data.ddls, contact.id)) { toast('这个约见已在 DDL 里'); return; }
+  update((d) => {
+    d.ddls.push({
+      id: uid('d'), title: `约见 ${contact.name}`, type: 'social',
+      dueDate: contact.appointmentDate, refId: null, sourceId: contact.id,
+      priority: 'medium', note: '', done: false
+    });
+  });
+  toast('已同步到 DDL 提醒');
+  rerender();
+}
+
 function openFollowupForm(contact) {
   const todoIn = h('input', { type: 'text', placeholder: '要跟进的事' });
   const dueIn = h('input', { type: 'date', value: today() });
@@ -93,7 +108,8 @@ function renderContacts(view, data) {
       h('span', { style: 'font-weight:600' }, c.name),
       c.group ? badge(c.group) : null,
       overdueCount > 0 ? badge('有跟进过期', 'badge-danger') : null,
-      h('span', { class: 'small', style: 'margin-left:auto' }, appointmentLabel(c))
+      h('span', { class: 'small', style: 'margin-left:auto' }, appointmentLabel(c)),
+      h('button', { class: 'btn btn-sm', style: 'margin-left:2px', onclick: (e) => { e.stopPropagation(); syncAppointment(c); } }, '→DDL')
     ));
     const body = h('div', { style: 'margin-top:8px' });
     if (c.note) body.append(h('div', { class: 'small', style: 'margin-bottom:6px' }, `备注：${c.note}`));
